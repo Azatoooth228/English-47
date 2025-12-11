@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словарь английских глаголов B1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --accent: #4a90e2;
+            --accent-hover: #357abd;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --success: #28a745;
+            --error: #dc3545;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-card: #2d2d2d;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --border-color: #404040;
+            --accent: #64b5f6;
+            --accent-hover: #42a5f5;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 20px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .controls {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .control-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        select,
+        input,
+        button {
+            padding: 16px 20px;
+            font-size: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            flex: 1;
+            padding: 14px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .view-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .info {
+            text-align: center;
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .cards-view,
+        .table-view,
+        .game-view {
+            display: none;
+        }
+
+        .cards-view.active,
+        .table-view.active,
+        .game-view.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card.flipped .card-front {
+            display: none;
+        }
+
+        .card.flipped .card-back {
+            display: block;
+        }
+
+        .card-front,
+        .card-back {
+            width: 100%;
+        }
+
+        .card-back {
+            display: none;
+        }
+
+        .card-english {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .card-transcription {
+            font-size: 20px;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .card-audio-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            z-index: 10;
+        }
+
+        .card-audio-btn:hover {
+            background: var(--accent-hover);
+            transform: scale(1.1);
+        }
+
+        .card-audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .card-russian {
+            font-size: 32px;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .card-hint {
+            margin-top: 20px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .word-item {
+            background: var(--bg-card);
+            padding: 24px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px var(--shadow);
+            position: relative;
+        }
+
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .word-english {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .word-transcription {
+            font-size: 18px;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .word-russian {
+            font-size: 22px;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .word-audio-btn {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .word-audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .game-setup {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .game-setup h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .game-settings {
+            display: grid;
+            gap: 20px;
+        }
+
+        .game-setting {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .game-setting label {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .game-question {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-align: center;
+        }
+
+        .game-question h2 {
+            margin-bottom: 24px;
+            font-size: 24px;
+            color: var(--text-primary);
+        }
+
+        .game-word {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .game-transcription {
+            font-size: 24px;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .game-audio {
+            margin-bottom: 32px;
+        }
+
+        .game-audio button {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            font-size: 28px;
+            border-radius: 50%;
+        }
+
+        .game-audio button:active {
+            transform: scale(0.95);
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .game-option {
+            padding: 24px;
+            font-size: 20px;
+            background: var(--bg-secondary);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-primary);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .game-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .game-option:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .game-option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .game-option.wrong {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .game-option:disabled {
+            cursor: not-allowed;
+        }
+
+        .game-stats {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 24px;
+            color: var(--text-primary);
+        }
+
+        .game-results {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-align: center;
+        }
+
+        .game-results h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .game-score {
+            font-size: 72px;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .game-percentage {
+            font-size: 48px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .game-message {
+            font-size: 28px;
+            margin: 30px 0;
+            color: var(--text-primary);
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .game-buttons button {
+            padding: 16px 32px;
+            font-size: 20px;
+        }
+
+        .game-stats-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .game-stats-box h3 {
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .game-stats-box p {
+            font-size: 18px;
+            margin: 8px 0;
+            color: var(--text-primary);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+                min-height: 220px;
+                margin-bottom: 15px;
+            }
+
+            .card-english {
+                font-size: 28px;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .card-transcription {
+                font-size: 16px;
+            }
+
+            .card-audio-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+
+            .card-russian {
+                font-size: 24px;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .card-hint {
+                font-size: 14px;
+                margin-top: 12px;
+            }
+
+            .word-english {
+                font-size: 24px;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .word-russian {
+                word-break: break-word;
+                overflow-wrap: break-word;
+                hyphens: auto;
+            }
+
+            .game-word {
+                font-size: 32px;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .game-options {
+                grid-template-columns: 1fr;
+            }
+
+            .game-option {
+                padding: 12px;
+                font-size: 14px;
+                word-break: break-word;
+                overflow-wrap: break-word;
+                hyphens: auto;
+            }
+
+            .game-transcription {
+                font-size: 16px;
+            }
+
+            .game-audio button {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+
+            .game-question {
+                padding: 20px;
+            }
+
+            .game-score {
+                font-size: 56px;
+            }
+
+            .game-percentage {
+                font-size: 36px;
+            }
+
+            .game-message {
+                font-size: 22px;
+            }
+
+            .game-stats {
+                font-size: 14px;
+            }
+
+            select,
+            input,
+            button {
+                padding: 14px 16px;
+                font-size: 16px;
+            }
+
+            .game-setup h2 {
+                font-size: 24px;
+            }
+
+            .game-setting label {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Словарь английских глаголов B1</h1>
+        </div>
+
+        <div class="controls">
+            <div class="control-row">
+                <select id="pageSelect" onchange="filterWords()">
+                    <option value="all">Все страницы</option>
+                    <option value="1">Page 1</option>
+                    <option value="2">Page 2</option>
+                </select>
+                <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+            </div>
+
+            <div class="control-row">
+                <input type="text" id="searchBox" placeholder="Поиск..." oninput="filterWords()">
+            </div>
+
+            <div class="control-row view-toggle">
+                <button class="view-btn active" onclick="switchView('cards')">🗂 Карточки</button>
+                <button class="view-btn" onclick="switchView('table')">📋 Список</button>
+                <button class="view-btn" onclick="switchView('game')">🎮 Игра</button>
+            </div>
+        </div>
+
+        <div class="info">
+            Показано: <strong><span id="wordCount">0</span></strong> слов
+        </div>
+
+        <div id="cardsView" class="cards-view active"></div>
+        <div id="tableView" class="table-view"></div>
+        <div id="gameView" class="game-view"></div>
+    </div>
+
+    <script>
+        const vocabularyData = [
+            // PAGE 1: To appear до To abandon (23 слова)
+            { english: "To appear", transcription: "[əˈpɪə]", russian: "Появляться", page: 1 },
+            { english: "To cancel", transcription: "[ˈkænsəl]", russian: "Отменять", page: 1 },
+            { english: "To bite", transcription: "[baɪt]", russian: "Кусать, укусить", page: 1 },
+            { english: "To regret", transcription: "[rɪˈgrɛt]", russian: "Сожалеть", page: 1 },
+            { english: "To blow", transcription: "[bləʊ]", russian: "Дуть (о ветре), развеять, раздувать", page: 1 },
+            { english: "To compose", transcription: "[kəmˈpəʊz]", russian: "Составлять", page: 1 },
+            { english: "To congratulate", transcription: "[kənˈgrætjʊleɪt]", russian: "Поздравлять", page: 1 },
+            { english: "To correct", transcription: "[kəˈrɛkt]", russian: "Исправлять", page: 1 },
+            { english: "To fall asleep", transcription: "[fɔːl əˈsliːp]", russian: "Засыпать", page: 1 },
+            { english: "To burn", transcription: "[bɜːn]", russian: "Гореть", page: 1 },
+            { english: "To invent", transcription: "[ɪnˈvɛnt]", russian: "Придумать, изобретать", page: 1 },
+            { english: "To mention", transcription: "[ˈmɛnʃən]", russian: "Упоминать, заметить, отметить", page: 1 },
+            { english: "To suppose", transcription: "[səˈpəʊz]", russian: "Предполагать", page: 1 },
+            { english: "To suggest", transcription: "[səˈʤɛst]", russian: "Предлагать, намекать", page: 1 },
+            { english: "To consider", transcription: "[kənˈsɪdə]", russian: "Размышлять, учитывать", page: 1 },
+            { english: "To escape", transcription: "[ɪsˈkeɪp]", russian: "Сбегать, убегать", page: 1 },
+            { english: "To publish", transcription: "[ˈpʌblɪʃ]", russian: "Публиковать", page: 1 },
+            { english: "To solve", transcription: "[sɒlv]", russian: "Решить, разгадать", page: 1 },
+            { english: "To tidy up", transcription: "[ˈtaɪdi ʌp]", russian: "Убираться, наводить порядок", page: 1 },
+            { english: "To win", transcription: "[wɪn]", russian: "Выиграть", page: 1 },
+            { english: "To swallow", transcription: "[ˈswɒləʊ]", russian: "Глотать", page: 1 },
+            { english: "To follow", transcription: "[ˈfɒləʊ]", russian: "Следовать", page: 1 },
+            { english: "To abandon", transcription: "[əˈbændən]", russian: "Покидать, оставлять", page: 1 },
+
+            // PAGE 2: To be able до To boost (24 слова)
+            { english: "To be able", transcription: "[biː ˈeɪbl]", russian: "Быть в состоянии", page: 2 },
+            { english: "To abuse", transcription: "[əˈbjuːs]", russian: "Оскорблять", page: 2 },
+            { english: "To accelerate", transcription: "[əkˈsɛləreɪt]", russian: "Ускорять", page: 2 },
+            { english: "To reveal", transcription: "[rɪˈviːl]", russian: "Раскрывать", page: 2 },
+            { english: "To consist of", transcription: "[kənˈsɪst ɒv]", russian: "Состоять из", page: 2 },
+            { english: "To include", transcription: "[ɪnˈkluːd]", russian: "Включать", page: 2 },
+            { english: "To guess", transcription: "[gɛs]", russian: "Думать, предполагать", page: 2 },
+            { english: "To accept", transcription: "[əkˈsɛpt]", russian: "Одобрять, согласовать", page: 2 },
+            { english: "To formulate", transcription: "[ˈfɔːmjʊleɪt]", russian: "Формулировать", page: 2 },
+            { english: "To form", transcription: "[fɔːm]", russian: "Формировать", page: 2 },
+            { english: "To achieve", transcription: "[əˈʧiːv]", russian: "Достигать", page: 2 },
+            { english: "To acknowledge", transcription: "[əkˈnɒlɪʤ]", russian: "Подтверждать", page: 2 },
+            { english: "To act", transcription: "[ækt]", russian: "Действовать", page: 2 },
+            { english: "To adhere", transcription: "[ədˈhɪə]", russian: "Придерживаться", page: 2 },
+            { english: "To admire", transcription: "[ədˈmaɪə]", russian: "Восхищаться", page: 2 },
+            { english: "To adjust", transcription: "[əˈʤʌst]", russian: "Адаптировать, настроить", page: 2 },
+            { english: "To advise", transcription: "[ədˈvaɪz]", russian: "Советовать", page: 2 },
+            { english: "To allow", transcription: "[əˈlaʊ]", russian: "Позволять, разрешать", page: 2 },
+            { english: "To improve", transcription: "[ɪmˈpruːv]", russian: "Улучшать", page: 2 },
+            { english: "To edit", transcription: "[ˈɛdɪt]", russian: "Редактировать", page: 2 },
+            { english: "To conclude", transcription: "[kənˈkluːd]", russian: "Заключать, завершать", page: 2 },
+            { english: "To settle", transcription: "[ˈsɛtl]", russian: "Располагаться, поселиться", page: 2 },
+            { english: "To handle", transcription: "[ˈhændl]", russian: "Справиться", page: 2 },
+            { english: "To boost", transcription: "[buːst]", russian: "Увеличить, поддержать", page: 2 }
+        ];
+
+        let filteredData = vocabularyData;
+        let currentView = 'cards';
+        let currentAudio = null;
+
+        function speak(text, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(googleUrl)}`;
+
+            currentAudio = new Audio();
+            currentAudio.crossOrigin = "anonymous";
+            currentAudio.src = url;
+
+            currentAudio.play().catch(err => {
+                console.error('Ошибка аудио:', err.message);
+            });
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+        }
+
+        document.documentElement.setAttribute('data-theme', 'light');
+
+        function switchView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('cardsView').classList.remove('active');
+            document.getElementById('tableView').classList.remove('active');
+            document.getElementById('gameView').classList.remove('active');
+
+            if (view === 'cards') {
+                document.getElementById('cardsView').classList.add('active');
+                renderWords();
+            } else if (view === 'table') {
+                document.getElementById('tableView').classList.add('active');
+                renderWords();
+            } else if (view === 'game') {
+                document.getElementById('gameView').classList.add('active');
+                showGameSetup();
+            }
+        }
+
+        function filterWords() {
+            const selectedPage = document.getElementById('pageSelect').value;
+            const searchText = document.getElementById('searchBox').value.toLowerCase();
+
+            filteredData = vocabularyData.filter(item => {
+                const pageMatch = selectedPage === 'all' || item.page === parseInt(selectedPage);
+                const searchMatch = searchText === '' ||
+                    item.english.toLowerCase().includes(searchText) ||
+                    item.russian.toLowerCase().includes(searchText);
+
+                return pageMatch && searchMatch;
+            });
+
+            renderWords();
+        }
+
+        function renderWords() {
+            document.getElementById('wordCount').textContent = filteredData.length;
+
+            if (filteredData.length === 0) {
+                document.getElementById('cardsView').innerHTML = '<div class="no-results">Ничего не найдено</div>';
+                document.getElementById('tableView').innerHTML = '<div class="no-results">Ничего не найдено</div>';
+                return;
+            }
+
+            let cardsHTML = '';
+            filteredData.forEach((item, index) => {
+                cardsHTML += `
+<div class="card" onclick="flipCard(${index}, event)">
+    <button class="card-audio-btn" ontouchstart="event.stopPropagation(); speak('${item.english.replace(/'/g, "\\'")}', event); return false;" onclick="event.stopPropagation(); speak('${item.english.replace(/'/g, "\\'")}', event); return false;">🔊</button>
+    <div class="card-front">
+        <div class="card-unit">Page ${item.page}</div>
+        <div class="card-english">${item.english}</div>
+        <div class="card-transcription">${item.transcription}</div>
+        <div class="card-hint">👆 Нажмите для перевода</div>
+    </div>
+    <div class="card-back">
+        <div class="card-russian">${item.russian}</div>
+        <div class="card-hint">👆 Нажмите чтобы вернуться</div>
+    </div>
+</div>
+`;
+            });
+            document.getElementById('cardsView').innerHTML = cardsHTML;
+
+            let tableHTML = '';
+            filteredData.forEach(item => {
+                tableHTML += `
+                    <div class="word-item">
+                        <div class="word-header">
+                            <div class="word-english">${item.english}</div>
+                            <button class="word-audio-btn" ontouchstart="event.stopPropagation(); speak('${item.english.replace(/'/g, "\\'")}', event)" onclick="event.stopPropagation(); speak('${item.english.replace(/'/g, "\\'")}', event)">🔊</button>
+                        </div>
+                        <div class="word-transcription">${item.transcription}</div>
+                        <div class="word-russian">${item.russian}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('tableView').innerHTML = tableHTML;
+        }
+
+        function flipCard(index, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const cards = document.querySelectorAll('.card');
+            if (cards[index]) {
+                cards[index].classList.toggle('flipped');
+            }
+        }
+
+        let gameData = [];
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let totalQuestions = 10;
+
+        function showGameSetup() {
+            const maxQuestions = vocabularyData.length;
+            document.getElementById('gameView').innerHTML = `
+                <div class="game-setup">
+                    <h2>⚙️ Настройки игры</h2>
+                    <div class="game-settings">
+                        <div class="game-setting">
+                            <label>Количество вопросов:</label>
+                            <select id="questionCount" style="width: 100%; padding: 16px; font-size: 18px;">
+                                <option value="10" selected>10 вопросов</option>
+                                <option value="15">15 вопросов</option>
+                                <option value="20">20 вопросов</option>
+                                <option value="30">30 вопросов</option>
+                                <option value="${maxQuestions}">Все слова (${maxQuestions})</option>
+                            </select>
+                        </div>
+                        <button onclick="startGame()" style="width: 100%; padding: 20px; font-size: 20px;">🎮 Начать игру</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startGame() {
+            gameData = [...vocabularyData];
+
+            if (gameData.length < 4) {
+                alert('Недостаточно слов для игры!');
+                return;
+            }
+
+            const questionCount = document.getElementById('questionCount').value;
+            totalQuestions = Math.min(parseInt(questionCount), gameData.length);
+
+            gameData.sort(() => Math.random() - 0.5);
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= totalQuestions) {
+                showGameResults();
+                return;
+            }
+
+            const currentWord = gameData[currentQuestion];
+            const wrongAnswers = vocabularyData
+                .filter(w => w.english !== currentWord.english)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+
+            const allOptions = [currentWord, ...wrongAnswers].sort(() => Math.random() - 0.5);
+
+            let optionsHTML = '';
+            allOptions.forEach((option) => {
+                optionsHTML += `<button class="game-option" onclick="checkAnswer('${option.russian.replace(/'/g, "\\'")}', '${currentWord.russian.replace(/'/g, "\\'")}', this)">${option.russian}</button>`;
+            });
+
+            document.getElementById('gameView').innerHTML = `
+                <div class="game-question">
+                    <h2>Вопрос ${currentQuestion + 1} из ${totalQuestions}</h2>
+                    <div class="game-word">${currentWord.english}</div>
+                    <div class="game-transcription">${currentWord.transcription}</div>
+                    <div class="game-audio"><button ontouchstart="event.stopPropagation(); speak('${currentWord.english.replace(/'/g, "\\'")}', event); return false;" onclick="event.stopPropagation(); speak('${currentWord.english.replace(/'/g, "\\'")}', event); return false;">🔊</button></div>
+                    <div class="game-options">${optionsHTML}</div>
+                    <div class="game-stats">✅ Правильных: <strong>${correctAnswers}</strong> | ❌ Ошибок: <strong>${currentQuestion - correctAnswers}</strong></div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(selected, correct, button) {
+            const options = document.querySelectorAll('.game-option');
+
+            options.forEach(opt => {
+                opt.disabled = true;
+                if (opt.textContent.trim() === correct) {
+                    opt.classList.add('correct');
+                } else if (opt.textContent.trim() === selected && selected !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (selected === correct) {
+                correctAnswers++;
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                showQuestion();
+            }, 1500);
+        }
+
+        function showGameResults() {
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+
+            let emoji = '🎉', message = 'Отлично!', color = '#28a745';
+
+            if (percentage < 50) {
+                emoji = '😢';
+                message = 'Нужно больше практики';
+                color = '#dc3545';
+            } else if (percentage < 70) {
+                emoji = '🤔';
+                message = 'Неплохо, но можно лучше!';
+                color = '#ffc107';
+            } else if (percentage < 90) {
+                emoji = '👍';
+                message = 'Хорошо!';
+                color = '#17a2b8';
+            }
+
+            document.getElementById('gameView').innerHTML = `
+                <div class="game-results">
+                    <h2>${emoji} Результаты ${emoji}</h2>
+                    <div class="game-score" style="color: ${color};">${correctAnswers} / ${totalQuestions}</div>
+                    <div class="game-percentage" style="color: ${color};">${percentage}%</div>
+                    <div class="game-message">${message}</div>
+                    <div class="game-buttons">
+                        <button onclick="startGame()">🔄 Играть снова</button>
+                        <button onclick="showGameSetup()" style="background: var(--bg-secondary); color: var(--text-primary);">⚙️ Изменить</button>
+                    </div>
+                    <div class="game-stats-box">
+                        <h3>📊 Статистика:</h3>
+                        <p>✅ Правильных ответов: <strong>${correctAnswers}</strong></p>
+                        <p>❌ Ошибок: <strong>${totalQuestions - correctAnswers}</strong></p>
+                        <p>📚 Всего слов в словаре: <strong>${vocabularyData.length}</strong></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderWords();
+    </script>
+</body>
+
+</html>
